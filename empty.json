@@ -1,0 +1,66 @@
+[
+  {
+    "dns": {"queryStrategy": "UseIP", "servers": ["1.1.1.1", "1.0.0.1"]},
+    "inbounds": [
+      {"listen": "127.0.0.1", "port": 10808, "protocol": "socks", "settings": {"auth": "noauth", "udp": true}, "sniffing": {"destOverride": ["http", "tls", "quic"], "enabled": true, "routeOnly": false}, "tag": "socks"},
+      {"listen": "127.0.0.1", "port": 10809, "protocol": "http", "settings": {"allowTransparent": false}, "sniffing": {"destOverride": ["http", "tls", "quic"], "enabled": true, "routeOnly": false}, "tag": "http"}
+    ],
+    "log": {"dnsLog": true, "loglevel": "Warning"},
+    "meta": {"serverDescription": "Авто-выбор"},
+    "burstObservatory": {"pingConfig": {"connectivity": "", "destination": "http://www.gstatic.com/generate_204", "interval": "30s", "sampling": 1, "timeout": "3s"}, "subjectSelector": ["proxy"]},
+    "outbounds": [
+      {"protocol": "vless", "settings": {"vnext": [{"address": "pol1.cazmusw.ru", "port": 443, "users": [{"encryption": "none", "flow": "xtls-rprx-vision", "id": "477b03de-a27e-48db-94d5-c109fa16a570"}]}]}, "streamSettings": {"network": "tcp", "security": "reality", "realitySettings": {"fingerprint": "firefox", "publicKey": "JPsDyUnpjhLDGpPEDzwwGNhHXFw5duc9qaTemD6p42I", "serverName": "pol1.cazmusw.ru", "shortId": "9f3d3ebe05d83218"}, "tcpSettings": {}, "finalmask": {"tcp": [{"settings": {"interval": "10-20", "length": "10-20", "packets": "tlshello"}, "type": "fragment"}]}}, "tag": "proxy"},
+      {"protocol": "vless", "settings": {"vnext": [{"address": "de1.cazmusw.ru", "port": 443, "users": [{"encryption": "none", "flow": "", "id": "477b03de-a27e-48db-94d5-c109fa16a570"}]}]}, "streamSettings": {"network": "grpc", "security": "reality", "grpcSettings": {"authority": "", "multiMode": false, "serviceName": "grpc"}, "realitySettings": {"fingerprint": "firefox", "publicKey": "0s8s0_IUORLm6TCz3QhoTBtQc9a2mlTaA7qvGtKRnmg", "serverName": "de1.cazmusw.ru", "shortId": "8bb2e869c12ecb8e"}, "finalmask": {"tcp": [{"settings": {"interval": "10-20", "length": "10-20", "packets": "tlshello"}, "type": "fragment"}]}}, "tag": "proxy-2"},
+      {"protocol": "vless", "settings": {"vnext": [{"address": "ne1.cazmusw.ru", "port": 443, "users": [{"encryption": "none", "flow": "xtls-rprx-vision", "id": "477b03de-a27e-48db-94d5-c109fa16a570"}]}]}, "streamSettings": {"network": "tcp", "security": "reality", "realitySettings": {"fingerprint": "firefox", "publicKey": "JPsDyUnpjhLDGpPEDzwwGNhHXFw5duc9qaTemD6p42I", "serverName": "ne1.cazmusw.ru", "shortId": "9f3d3ebe05d83218"}, "tcpSettings": {}, "finalmask": {"tcp": [{"settings": {"interval": "10-20", "length": "10-20", "packets": "tlshello"}, "type": "fragment"}]}}, "tag": "proxy-3"},
+      {"protocol": "freedom", "tag": "direct"},
+      {"protocol": "blackhole", "tag": "block"}
+    ],
+    "remarks": "Авто-выбор",
+    "routing": {"balancers": [{"fallbackTag": "direct", "selector": ["proxy"], "strategy": {"settings": {"baselines": ["1s"], "expected": 2, "maxRTT": "1s", "tolerance": 0.01}, "type": "leastLoad"}, "tag": "balancer"}], "domainMatcher": "hybrid", "domainStrategy": "IPIfNonMatch", "rules": [{"outboundTag": "direct", "protocol": ["bittorrent"], "type": "field"}, {"balancerTag": "balancer", "network": "tcp,udp"}]}
+  },
+  {
+    "dns": {"queryStrategy": "UseIP", "servers": ["1.1.1.1", "1.0.0.1"]},
+    "inbounds": [
+      {"listen": "127.0.0.1", "port": 10808, "protocol": "socks", "settings": {"auth": "noauth", "udp": true}, "sniffing": {"destOverride": ["http", "tls", "quic"], "enabled": true, "routeOnly": false}, "tag": "socks"},
+      {"listen": "127.0.0.1", "port": 10809, "protocol": "http", "settings": {"allowTransparent": false}, "sniffing": {"destOverride": ["http", "tls", "quic"], "enabled": true, "routeOnly": false}, "tag": "http"}
+    ],
+    "log": {"dnsLog": true, "loglevel": "Warning"},
+    "meta": {"serverDescription": "🇵🇱 Польша"},
+    "outbounds": [
+      {"protocol": "vless", "settings": {"vnext": [{"address": "pol1.cazmusw.ru", "port": 443, "users": [{"encryption": "none", "flow": "xtls-rprx-vision", "id": "477b03de-a27e-48db-94d5-c109fa16a570"}]}]}, "streamSettings": {"network": "tcp", "security": "reality", "realitySettings": {"fingerprint": "firefox", "publicKey": "JPsDyUnpjhLDGpPEDzwwGNhHXFw5duc9qaTemD6p42I", "serverName": "pol1.cazmusw.ru", "shortId": "9f3d3ebe05d83218"}, "tcpSettings": {}, "finalmask": {"tcp": [{"settings": {"interval": "10-20", "length": "10-20", "packets": "tlshello"}, "type": "fragment"}]}}, "tag": "proxy"},
+      {"protocol": "freedom", "tag": "direct"}, {"protocol": "blackhole", "tag": "block"}
+    ],
+    "remarks": "🇵🇱 Польша",
+    "routing": {"domainMatcher": "hybrid", "domainStrategy": "IPIfNonMatch", "rules": [{"outboundTag": "direct", "protocol": ["bittorrent"], "type": "field"}]}
+  },
+  {
+    "dns": {"queryStrategy": "UseIP", "servers": ["1.1.1.1", "1.0.0.1"]},
+    "inbounds": [
+      {"listen": "127.0.0.1", "port": 10808, "protocol": "socks", "settings": {"auth": "noauth", "udp": true}, "sniffing": {"destOverride": ["http", "tls", "quic"], "enabled": true, "routeOnly": false}, "tag": "socks"},
+      {"listen": "127.0.0.1", "port": 10809, "protocol": "http", "settings": {"allowTransparent": false}, "sniffing": {"destOverride": ["http", "tls", "quic"], "enabled": true, "routeOnly": false}, "tag": "http"}
+    ],
+    "log": {"dnsLog": true, "loglevel": "Warning"},
+    "meta": {"serverDescription": "🇩🇪 Германия"},
+    "outbounds": [
+      {"protocol": "vless", "settings": {"vnext": [{"address": "de1.cazmusw.ru", "port": 443, "users": [{"encryption": "none", "flow": "", "id": "477b03de-a27e-48db-94d5-c109fa16a570"}]}]}, "streamSettings": {"network": "grpc", "security": "reality", "grpcSettings": {"authority": "", "multiMode": false, "serviceName": "grpc"}, "realitySettings": {"fingerprint": "firefox", "publicKey": "0s8s0_IUORLm6TCz3QhoTBtQc9a2mlTaA7qvGtKRnmg", "serverName": "de1.cazmusw.ru", "shortId": "8bb2e869c12ecb8e"}, "finalmask": {"tcp": [{"settings": {"interval": "10-20", "length": "10-20", "packets": "tlshello"}, "type": "fragment"}]}}, "tag": "proxy"},
+      {"protocol": "freedom", "tag": "direct"}, {"protocol": "blackhole", "tag": "block"}
+    ],
+    "remarks": "🇩🇪 Германия",
+    "routing": {"domainMatcher": "hybrid", "domainStrategy": "IPIfNonMatch", "rules": [{"outboundTag": "direct", "protocol": ["bittorrent"], "type": "field"}]}
+  },
+  {
+    "dns": {"queryStrategy": "UseIP", "servers": ["1.1.1.1", "1.0.0.1"]},
+    "inbounds": [
+      {"listen": "127.0.0.1", "port": 10808, "protocol": "socks", "settings": {"auth": "noauth", "udp": true}, "sniffing": {"destOverride": ["http", "tls", "quic"], "enabled": true, "routeOnly": false}, "tag": "socks"},
+      {"listen": "127.0.0.1", "port": 10809, "protocol": "http", "settings": {"allowTransparent": false}, "sniffing": {"destOverride": ["http", "tls", "quic"], "enabled": true, "routeOnly": false}, "tag": "http"}
+    ],
+    "log": {"dnsLog": true, "loglevel": "Warning"},
+    "meta": {"serverDescription": "🇳🇱 Нидерланды"},
+    "outbounds": [
+      {"protocol": "vless", "settings": {"vnext": [{"address": "ne1.cazmusw.ru", "port": 443, "users": [{"encryption": "none", "flow": "xtls-rprx-vision", "id": "477b03de-a27e-48db-94d5-c109fa16a570"}]}]}, "streamSettings": {"network": "tcp", "security": "reality", "realitySettings": {"fingerprint": "firefox", "publicKey": "JPsDyUnpjhLDGpPEDzwwGNhHXFw5duc9qaTemD6p42I", "serverName": "ne1.cazmusw.ru", "shortId": "9f3d3ebe05d83218"}, "tcpSettings": {}, "finalmask": {"tcp": [{"settings": {"interval": "10-20", "length": "10-20", "packets": "tlshello"}, "type": "fragment"}]}}, "tag": "proxy"},
+      {"protocol": "freedom", "tag": "direct"}, {"protocol": "blackhole", "tag": "block"}
+    ],
+    "remarks": "🇳🇱 Нидерланды",
+    "routing": {"domainMatcher": "hybrid", "domainStrategy": "IPIfNonMatch", "rules": [{"outboundTag": "direct", "protocol": ["bittorrent"], "type": "field"}]}
+  }
+]
